@@ -17,6 +17,7 @@
   <exec_depend>linkerhand_description</exec_depend>
   <exec_depend>agibot_omni_description</exec_depend>
   <exec_depend>m6_ccs_description</exec_depend>
+  <exec_depend>sensor_models</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

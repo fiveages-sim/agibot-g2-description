@@ -5,7 +5,7 @@
 <!-- =================================================================================== -->
 <robot name="Agibot G2" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-	<xacro:arg name="collider" default="convex"/>
+	<xacro:arg name="collider" default="simple"/>
 	<xacro:arg name="chassis_joints_movable" default="false"/>
 	<xacro:arg name="type" default=""/>
 	<xacro:arg name="left_type" default=""/>
@@ -19,7 +19,7 @@
 	<xacro:property name="effective_right_type" value="${right_type_arg if right_type_arg != '' else type_arg}"/>
 
 	<xacro:include filename="$(find agibot_g2_description)/xacro/components/chassis.xacro"/>
-	<xacro:chassis joints_movable="$(arg chassis_joints_movable)"/>
+	<xacro:chassis joints_movable="$(arg chassis_joints_movable)" collider="$(arg collider)"/>
 	<xacro:include filename="$(find agibot_g2_description)/xacro/components/body.xacro"/>
 
 	<!-- arm_base_joint has no extra rotation; same DualArmMount convention as W2 / M6 (±Y 0.069) -->

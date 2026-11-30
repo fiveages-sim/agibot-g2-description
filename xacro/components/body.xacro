@@ -2,6 +2,8 @@
 <robot name="Agibot G2" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
 	<xacro:property name="PI" value="3.1415926535897931"/>
+	<xacro:property name="collider" value="$(arg collider)"/>
+
 	<link name="body_link1">
 		<inertial>
 			<origin xyz="-0.00489400639408126 0.000193106698721912 0.175561673292876"/>
@@ -14,36 +16,21 @@
 				<mesh filename="file://$(find agibot_g2_description)/meshes/body/link1.glb"/>
 			</geometry>
 		</visual>
-		<collision name="Cylinder">
-			<origin rpy="1.570796 -0.000000 0.000000" />
-			<geometry>
-				<cylinder length="0.153391" radius="0.089146"/>
-			</geometry>
-		</collision>
-		<collision name="Cylinder.001">
-			<origin rpy="1.570796 -0.000000 0.000000" xyz="0.000000 0.000000 0.360000"/>
-			<geometry>
-				<cylinder length="0.153391" radius="0.089146"/>
-			</geometry>
-		</collision>
-		<collision name="Cube">
-			<origin rpy="0.000000 0.000000 0.000000" xyz="-0.024457 0.000000 0.180000"/>
-			<geometry>
-				<box size="0.085594 0.176618 0.351288"/>
-			</geometry>
-		</collision>
-		<collision name="Cube.001">
-			<origin rpy="0.000000 0.000000 0.000000" xyz="-0.009824 0.075429 0.180136"/>
-			<geometry>
-				<box size="0.112587 0.027062 0.240828"/>
-			</geometry>
-		</collision>
-		<collision name="Cube.002">
-			<origin rpy="0.000000 0.000000 0.000000" xyz="-0.009824 -0.075429 0.180136"/>
-			<geometry>
-				<box size="0.112587 0.027062 0.240828"/>
-			</geometry>
-		</collision>
+		<xacro:if value="${collider == 'simple'}">
+			<collision>
+				<origin xyz="0 0 0.182"/>
+				<geometry>
+					<cylinder length="0.458" radius="0.089"/>
+				</geometry>
+			</collision>
+		</xacro:if>
+		<xacro:if value="${collider == 'convex'}">
+			<collision name="body_link1_convex_0">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link1.STL"/>
+				</geometry>
+			</collision>
+		</xacro:if>
 	</link>
 
 	<joint name="body_joint1" type="revolute">
@@ -66,11 +53,21 @@
 				<mesh filename="file://$(find agibot_g2_description)/meshes/body/link2.glb"/>
 			</geometry>
 		</visual>
-		<collision name="body_link2_convex_0">
-			<geometry>
-				<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link2.STL"/>
-			</geometry>
-		</collision>
+		<xacro:if value="${collider == 'simple'}">
+			<collision>
+				<origin xyz="0 0 0.193"/>
+				<geometry>
+					<cylinder length="0.492" radius="0.100"/>
+				</geometry>
+			</collision>
+		</xacro:if>
+		<xacro:if value="${collider == 'convex'}">
+			<collision name="body_link2_convex_0">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link2.STL"/>
+				</geometry>
+			</collision>
+		</xacro:if>
 	</link>
 
 	<joint name="body_joint2" type="revolute">
@@ -93,11 +90,21 @@
 				<mesh filename="file://$(find agibot_g2_description)/meshes/body/link3.glb"/>
 			</geometry>
 		</visual>
-		<collision name="body_link3_convex_0">
-			<geometry>
-				<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link3.STL"/>
-			</geometry>
-		</collision>
+		<xacro:if value="${collider == 'simple'}">
+			<collision>
+				<origin xyz="0 0 0"/>
+				<geometry>
+					<cylinder length="0.107" radius="0.094"/>
+				</geometry>
+			</collision>
+		</xacro:if>
+		<xacro:if value="${collider == 'convex'}">
+			<collision name="body_link3_convex_0">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link3.STL"/>
+				</geometry>
+			</collision>
+		</xacro:if>
 	</link>
 
 	<joint name="body_joint3" type="revolute">
@@ -120,21 +127,31 @@
 				<mesh filename="file://$(find agibot_g2_description)/meshes/body/link4.glb"/>
 			</geometry>
 		</visual>
-		<collision name="body_link4_convex_1">
-			<geometry>
-				<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link4_1.STL"/>
-			</geometry>
-		</collision>
-		<collision name="body_link4_convex_2">
-			<geometry>
-				<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link4_2.STL"/>
-			</geometry>
-		</collision>
-		<collision name="body_link4_convex_3">
-			<geometry>
-				<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link4_3.STL"/>
-			</geometry>
-		</collision>
+		<xacro:if value="${collider == 'simple'}">
+			<collision>
+				<origin xyz="-0.02 0 0.053"/>
+				<geometry>
+					<cylinder length="0.135" radius="0.100"/>
+				</geometry>
+			</collision>
+		</xacro:if>
+		<xacro:if value="${collider == 'convex'}">
+			<collision name="body_link4_convex_1">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link4_1.STL"/>
+				</geometry>
+			</collision>
+			<collision name="body_link4_convex_2">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link4_2.STL"/>
+				</geometry>
+			</collision>
+			<collision name="body_link4_convex_3">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link4_3.STL"/>
+				</geometry>
+			</collision>
+		</xacro:if>
 	</link>
 
 	<joint name="body_joint4" type="revolute">
@@ -156,11 +173,22 @@
 				<mesh filename="file://$(find agibot_g2_description)/meshes/body/link5.glb"/>
 			</geometry>
 		</visual>
-		<collision name="body_link5_convex_0">
-			<geometry>
-				<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link5.STL"/>
-			</geometry>
-		</collision>
+		<xacro:if value="${collider == 'simple'}">
+			<!-- core chest only (below shoulder flare) -->
+			<collision>
+				<origin xyz="-0.02 0 0.11"/>
+				<geometry>
+					<cylinder length="0.18" radius="0.13"/>
+				</geometry>
+			</collision>
+		</xacro:if>
+		<xacro:if value="${collider == 'convex'}">
+			<collision name="body_link5_convex_0">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/body_link5.STL"/>
+				</geometry>
+			</collision>
+		</xacro:if>
 	</link>
 
 	<joint name="body_joint5" type="revolute">
@@ -172,7 +200,17 @@
 	</joint>
 
 	<!-- Arm -->
-	<link name="arm_base"/>
+	<link name="arm_base">
+		<!-- body_link5 core chest cylinder in arm_base frame -->
+		<xacro:if value="${collider == 'simple'}">
+			<collision>
+				<origin xyz="-0.02 0 -0.1985"/>
+				<geometry>
+					<cylinder length="0.18" radius="0.13"/>
+				</geometry>
+			</collision>
+		</xacro:if>
+	</link>
 	<joint name="arm_base_joint" type="fixed">
 		<origin xyz="0.0 0.0 0.3085"/>
 		<parent link="body_link5"/>
@@ -198,11 +236,13 @@
 				<mesh filename="file://$(find agibot_g2_description)/meshes/body/head1.glb"/>
 			</geometry>
 		</visual>
-		<collision name="head_link1_convex_0">
-			<geometry>
-				<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/head_link1.STL"/>
-			</geometry>
-		</collision>
+		<xacro:if value="${collider == 'convex'}">
+			<collision name="head_link1_convex_0">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/head_link1.STL"/>
+				</geometry>
+			</collision>
+		</xacro:if>
 	</link>
 
 	<joint name="head_joint1" type="revolute">
@@ -225,11 +265,13 @@
 				<mesh filename="file://$(find agibot_g2_description)/meshes/body/head2.glb"/>
 			</geometry>
 		</visual>
-		<collision name="head_link2_convex_0">
-			<geometry>
-				<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/head_link2.STL"/>
-			</geometry>
-		</collision>
+		<xacro:if value="${collider == 'convex'}">
+			<collision name="head_link2_convex_0">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/head_link2.STL"/>
+				</geometry>
+			</collision>
+		</xacro:if>
 	</link>
 
 	<joint name="head_joint2" type="revolute">
@@ -252,11 +294,21 @@
 				<mesh filename="file://$(find agibot_g2_description)/meshes/body/head3.glb"/>
 			</geometry>
 		</visual>
-		<collision name="head_link3_convex_0">
-			<geometry>
-				<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/head_link3.STL"/>
-			</geometry>
-		</collision>
+		<xacro:if value="${collider == 'simple'}">
+			<collision>
+				<origin xyz="0.02 0 0.046"/>
+				<geometry>
+					<cylinder length="0.095" radius="0.095"/>
+				</geometry>
+			</collision>
+		</xacro:if>
+		<xacro:if value="${collider == 'convex'}">
+			<collision name="head_link3_convex_0">
+				<geometry>
+					<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/head_link3.STL"/>
+				</geometry>
+			</collision>
+		</xacro:if>
 	</link>
 
 	<joint name="head_joint3" type="revolute">
@@ -265,6 +317,28 @@
 		<child link="head_link3"/>
 		<axis xyz="0 1 0"/>
 		<limit effort="0" lower="-0.5236" upper="0.5236" velocity="0"/>
+	</joint>
+
+	<!-- head3.glb "eyss.001" front-face center after glTF node Rx(90°) → link frame; ROS optical. -->
+	<link name="head_camera"/>
+	<joint name="head_camera_joint" type="fixed">
+		<origin xyz="0.1105 0 0.0254" rpy="${-PI/2} 0 ${-PI/2}"/>
+		<parent link="head_link3"/>
+		<child link="head_camera"/>
+	</joint>
+
+	<!-- head3.glb part head_link3.012 mount plate; 335Lg origin is -47.5mm along mesh X from body center. -->
+	<link name="head_top_camera">
+		<visual>
+			<geometry>
+				<mesh filename="file://$(find sensor_models)/meshes/orbbec/335Lg.glb"/>
+			</geometry>
+		</visual>
+	</link>
+	<joint name="head_top_camera_joint" type="fixed">
+		<origin xyz="0.10598 0.04750 0.10085" rpy="-2.00702 0 ${-PI/2}"/>
+		<parent link="head_link3"/>
+		<child link="head_top_camera"/>
 	</joint>
 
 </robot>

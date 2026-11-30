@@ -3,7 +3,7 @@
 
 	<xacro:property name="PI" value="3.1415926535897931"/>
 
-	<xacro:macro name="chassis" params="joints_movable:=true">
+	<xacro:macro name="chassis" params="joints_movable:=true collider:='simple' isaac:=false">
 		<xacro:if value="${joints_movable}">
 			<xacro:property name="steer_joint_type" value="revolute"/>
 			<xacro:property name="wheel_joint_type" value="continuous"/>
@@ -37,24 +37,33 @@
 					<mesh filename="file://$(find agibot_g2_description)/meshes/chassis/base.glb"/>
 				</geometry>
 			</visual>
-			<collision name="base_link_coarse_0">
-				<geometry>
-					<box size="0.62673163 0.17409083 0.3258258"/>
-				</geometry>
-				<origin rpy="0.0 -0.0 0.0" xyz="0.011247277 -0.23 0.16291195"/>
-			</collision>
-			<collision name="base_link_coarse_1">
-				<geometry>
-					<box size="0.62667394 0.18714839 0.3258258"/>
-				</geometry>
-				<origin rpy="0.0 -0.0 0.0" xyz="0.011277318 0.23 0.16291195"/>
-			</collision>
-			<collision name="base_link_coarse_2">
-				<geometry>
-					<box size="0.6246023 0.23870158 0.06967827"/>
-				</geometry>
-				<origin rpy="0.0 -0.0 0.0" xyz="0.01230073 0 0.11483914"/>
-			</collision>
+			<xacro:if value="${collider == 'simple'}">
+				<collision name="base_link_coarse_0">
+					<geometry>
+						<box size="0.62673163 0.17409083 0.3258258"/>
+					</geometry>
+					<origin rpy="0.0 -0.0 0.0" xyz="0.011247277 -0.23 0.16291195"/>
+				</collision>
+				<collision name="base_link_coarse_1">
+					<geometry>
+						<box size="0.62667394 0.18714839 0.3258258"/>
+					</geometry>
+					<origin rpy="0.0 -0.0 0.0" xyz="0.011277318 0.23 0.16291195"/>
+				</collision>
+				<collision name="base_link_coarse_2">
+					<geometry>
+						<box size="0.6246023 0.23870158 0.06967827"/>
+					</geometry>
+					<origin rpy="0.0 -0.0 0.0" xyz="0.01230073 0 0.11483914"/>
+				</collision>
+			</xacro:if>
+			<xacro:if value="${collider == 'convex'}">
+				<collision name="base_link_convex_0">
+					<geometry>
+						<mesh filename="file://$(find agibot_g2_description)/meshes/body/convex/base_link.STL"/>
+					</geometry>
+				</collision>
+			</xacro:if>
 		</link>
 
 		<link name="rr_steer">
@@ -307,6 +316,59 @@
 			<xacro:if value="${joints_movable}">
 				<axis xyz="0 1 0"/>
 			</xacro:if>
+		</joint>
+
+		<!-- Split OEM lidars → Mid360; cover center+normal coincident with OEM lid. -->
+		<link name="fl_lidar">
+			<inertial>
+				<origin xyz="-0.0440891839567841 0 -0.0315237882031307"/>
+				<mass value="0.0117156542424497"/>
+				<inertia
+						ixx="3.67951096550954E-07"
+						ixy="0"
+						ixz="-7.72651115285905E-09"
+						iyy="6.52014762336772E-07"
+						iyz="0"
+						izz="5.88939528438811E-07"/>
+			</inertial>
+			<xacro:unless value="${isaac}">
+				<visual>
+					<geometry>
+						<mesh filename="file://$(find sensor_models)/meshes/livox/mid360.glb"/>
+					</geometry>
+				</visual>
+			</xacro:unless>
+		</link>
+		<joint name="fl_lidar_joint" type="fixed">
+			<origin xyz="0.16470 0.20955 0.31458" rpy="0 0.17449 0"/>
+			<parent link="base_link"/>
+			<child link="fl_lidar"/>
+		</joint>
+
+		<link name="rr_lidar">
+			<inertial>
+				<origin xyz="-0.0440891839567841 0 -0.0315237882031307"/>
+				<mass value="0.0117156542424497"/>
+				<inertia
+						ixx="3.67951096550954E-07"
+						ixy="0"
+						ixz="-7.72651115285905E-09"
+						iyy="6.52014762336772E-07"
+						iyz="0"
+						izz="5.88939528438811E-07"/>
+			</inertial>
+			<xacro:unless value="${isaac}">
+				<visual>
+					<geometry>
+						<mesh filename="file://$(find sensor_models)/meshes/livox/mid360.glb"/>
+					</geometry>
+				</visual>
+			</xacro:unless>
+		</link>
+		<joint name="rr_lidar_joint" type="fixed">
+			<origin xyz="-0.23264 -0.20108 0.31478" rpy="0 -0.17459 0"/>
+			<parent link="base_link"/>
+			<child link="rr_lidar"/>
 		</joint>
 
 	</xacro:macro>

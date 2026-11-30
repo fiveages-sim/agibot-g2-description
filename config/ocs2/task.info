@@ -1,380 +1,313 @@
-; robot model meta-information
-model_information {
-  manipulatorModelType     1      // 0: Default-arm, 1: Wheel-based manipulator, 2: Floating-arm manipulator, 3: Fully actuated floating-arm manipulator
+; Agibot G2 split / mobile-manip arms+body (heads fixed).
+; Split-body launch loads m6_ccs task.info via ocs2_arm robot_name; this file is for
+; manipulator_ocs2 / demo when planning the G2 URDF with heads removed.
+; State: [body1~5 | left1~7 | right1~7] (19 DOF).
 
-  ; motion joints in the URDF to consider fixed
-  removeJoints {
-    [0]  "head_joint1"
-    [1]  "head_joint2"
-    [2]  "head_joint3"
+model_information
+{
+    manipulatorModelType    0
 
-    [3]  "left_gripper_joint"
-    [4]  "right_gripper_joint"
-  }
+    removeJoints
+    {
+        [0]  "head_joint1"
+        [1]  "head_joint2"
+        [2]  "head_joint3"
+        [3]  "rr_steer_joint"
+        [4]  "rr_wheel_joint"
+        [5]  "rl_steer_joint"
+        [6]  "rl_wheel_joint"
+        [7]  "fr_steer_joint"
+        [8]  "fr_wheel_joint"
+        [9]  "fl_steer_joint"
+        [10] "fl_wheel_joint"
+        [11] "left_gripper_joint"
+        [12] "right_gripper_joint"
+        [13] "left_right_finger_joint"
+        [14] "right_right_finger_joint"
+    }
 
-  ; base frame of the robot (from URDF)
-  baseFrame                       "base_footprint"
-  ; end-effector frame of the robot (from URDF)
-  eeFrame                         "left_eef"
-  eeFrame1                        "right_eef"
+    baseFrame                       "base_footprint"
+    eeFrame                         "left_eef"
+    eeFrame1                        "right_eef"
 }
 
 model_settings
 {
-  usePreComputation               true
-  recompileLibraries              true
+    usePreComputation               true
+    recompileLibraries              true
 }
 
-; DDP settings
 ddp
 {
-  algorithm                       SLQ
-
-  nThreads                        3
-  threadPriority                  50
-
-  maxNumIterations                1
-  minRelCost                      0.1
-  constraintTolerance             1e-3
-
-  displayInfo                     false
-  displayShortSummary             false
-  checkNumericalStability         false
-  debugPrintRollout               false
-  debugCaching                    false
-
-  AbsTolODE                       1e-5
-  RelTolODE                       1e-3
-  maxNumStepsPerSecond            100000
-  timeStep                        1e-3
-  backwardPassIntegratorType      ODE45
-
-  constraintPenaltyInitialValue   20.0
-  constraintPenaltyIncreaseRate   2.0
-
-  preComputeRiccatiTerms          true
-
-  useFeedbackPolicy               false
-
-  strategy                        LINE_SEARCH
-  lineSearch
-  {
-    minStepLength                 1e-2
-    maxStepLength                 1.0
-    hessianCorrectionStrategy     DIAGONAL_SHIFT
-    hessianCorrectionMultiple     1e-3
-  }
+    algorithm                       SLQ
+    nThreads                        3
+    threadPriority                  50
+    maxNumIterations                1
+    minRelCost                      0.1
+    constraintTolerance             1e-3
+    displayInfo                     false
+    displayShortSummary             false
+    checkNumericalStability         false
+    debugPrintRollout               false
+    debugCaching                    false
+    AbsTolODE                       1e-5
+    RelTolODE                       1e-3
+    maxNumStepsPerSecond            100000
+    timeStep                        1e-3
+    backwardPassIntegratorType      ODE45
+    constraintPenaltyInitialValue   20.0
+    constraintPenaltyIncreaseRate   2.0
+    preComputeRiccatiTerms          true
+    useFeedbackPolicy               false
+    strategy                        LINE_SEARCH
+    lineSearch
+    {
+        minStepLength                 1e-2
+        maxStepLength                 1.0
+        hessianCorrectionStrategy     DIAGONAL_SHIFT
+        hessianCorrectionMultiple     1e-3
+    }
 }
 
-; Rollout settings
 rollout
 {
-  AbsTolODE                       1e-5
-  RelTolODE                       1e-3
-  timeStep                        1e-2
-  integratorType                  ODE45
-  maxNumStepsPerSecond            100000
-  checkNumericalStability         false
+    AbsTolODE                       1e-5
+    RelTolODE                       1e-3
+    timeStep                        1e-2
+    integratorType                  ODE45
+    maxNumStepsPerSecond            100000
+    checkNumericalStability         false
 }
 
-; MPC settings
 mpc
 {
-  timeHorizon                     1.0   ; [s]
-  solutionTimeWindow              0.2   ; [s]
-  coldStart                       false
-
-  debugPrint                      false
-
-  mpcDesiredFrequency             100   ; [Hz]
-  mrtDesiredFrequency             400   ; [Hz]
+    timeHorizon                     1.0
+    solutionTimeWindow              0.2
+    coldStart                       false
+    debugPrint                      false
+    mpcDesiredFrequency             100
+    mrtDesiredFrequency             400
 }
 
-; initial state
 initialState
 {
-  ; initial state for the different types of arm base DOFs
-  base
-  {
-    wheelBasedMobileManipulator
+    arm
     {
-      (0,0)  -1.0  ; position x
-      (1,0)  0.0  ; position y
-      (2,0)  0.0  ; heading
+        (0,0)   -0.638
+        (1,0)    1.061
+        (2,0)   -0.409
+        (3,0)    0.0
+        (4,0)    0.0
+        (5,0)    1.457
+        (6,0)   -1.063
+        (7,0)   -1.199
+        (8,0)   -0.807
+        (9,0)   -0.695
+        (10,0)  -0.686
+        (11,0)  -0.130
+        (12,0)  -1.457
+        (13,0)  -1.063
+        (14,0)   1.199
+        (15,0)  -0.807
+        (16,0)   0.695
+        (17,0)  -0.686
+        (18,0)   0.130
     }
-  }
-
-  ; initial state for the arm DOFs
-  arm
-  {
-    (0,0)   0.0      ; leg_joint1
-    (1,0)   0.0      ; leg_joint2
-    (2,0)   0.0      ; leg_joint3
-    (3,0)   0.0      ; leg_joint4
-    (4,0)   0.0      ; leg_joint5
-    (5,0)   0.0      ; left_arm_joint1
-    (6,0)   0.0      ; left_arm_joint2
-    (7,0)   0.0      ; left_arm_joint3
-    (8,0)   0.0      ; left_arm_joint4
-    (9,0)   0.0      ; left_arm_joint5
-    (10,0)   0.0     ; left_arm_joint6
-    (11,0)   0.0     ; left_arm_joint7
-    (12,0)   0.0     ; right_arm_joint1
-    (13,0)   0.0     ; right_arm_joint2
-    (14,0)   0.0     ; right_arm_joint3
-    (15,0)   0.0     ; right_arm_joint4
-    (16,0)   0.0     ; right_arm_joint5
-    (17,0)   0.0     ; right_arm_joint6
-    (18,0)   0.0     ; right_arm_joint7
-  }
 }
 
 inputCost
 {
-  ; control weight matrix
-  R
-  {
-    ; input costs for the different types of arm base DOFs
-    base
+    R
     {
-      defaultManipulator
-      {
-      }
+        arm
+        {
+            scaling 1e-2
 
-      floatingArmManipulator
-      {
-      }
-
-      fullyActuatedFloatingArmManipulator
-      {
-        scaling 1e-2
-        (0,0)  5.0  ; position x
-        (1,1)  5.0  ; position y
-        (2,2)  5.0  ; position z
-        (3,3)  5.0  ; euler angle z
-        (4,4)  5.0  ; euler angle y
-        (5,5)  5.0  ; euler angle x
-      }
-
-      wheelBasedMobileManipulator
-      {
-        scaling 1e-2
-        (0,0)  1.5  ; forward velocity
-        (1,1)  1.5  ; turning velocity
-      }
+            (0,0)   1.0
+            (1,1)   1.0
+            (2,2)   1.0
+            (3,3)   1.0
+            (4,4)   1.0
+            (5,5)   0.11
+            (6,6)   0.11
+            (7,7)   0.11
+            (8,8)   0.11
+            (9,9)   0.11
+            (10,10) 0.11
+            (11,11) 0.11
+            (12,12) 0.11
+            (13,13) 0.11
+            (14,14) 0.11
+            (15,15) 0.11
+            (16,16) 0.11
+            (17,17) 0.11
+            (18,18) 0.11
+        }
     }
-
-    ; input costs for the arm DOFs
-    arm
-    {
-      scaling 1e-2
-
-         (0,0)   1.0       ; leg_joint1
-         (1,0)   1.0       ; leg_joint2
-         (2,0)   1.0       ; leg_joint3
-         (3,0)   1.0       ; leg_joint4
-         (4,0)   1.0       ; leg_joint5
-         (5,0)   0.11      ; left_arm_joint1
-         (6,0)   0.11      ; left_arm_joint2
-         (7,0)   0.11      ; left_arm_joint3
-         (8,0)   0.11      ; left_arm_joint4
-         (9,0)   0.11      ; left_arm_joint5
-         (10,0)   0.11     ; left_arm_joint6
-         (11,0)   0.11     ; left_arm_joint7
-         (12,0)   0.11     ; right_arm_joint1
-         (13,0)   0.11     ; right_arm_joint2
-         (14,0)   0.11     ; right_arm_joint3
-         (15,0)   0.11     ; right_arm_joint4
-         (16,0)   0.11     ; right_arm_joint5
-         (17,0)   0.11     ; right_arm_joint6
-         (18,0)   0.11     ; right_arm_joint7
-    }
-  }
 }
 
 endEffector
 {
-  ; end effector quadratic penalty scaling
-  dualArmMode      true
-  leftArm
+    dualArmMode      true
+    leftArm
     {
-      muPosition      10.0
-      muOrientation    5.0
+        muPosition      10.0
+        muOrientation    5.0
     }
-
-    ; 右臂特定配置
-  rightArm
+    rightArm
     {
-      muPosition      10.0
-      muOrientation    5.0
+        muPosition      10.0
+        muOrientation    5.0
     }
 }
 
 finalEndEffector
 {
-  dualArmMode      true
-  leftArm
+    dualArmMode      true
+    leftArm
     {
-      muPosition      10.0
-      muOrientation    5.0
+        muPosition      10.0
+        muOrientation    5.0
     }
-
-    ; 右臂特定配置
-  rightArm
+    rightArm
     {
-      muPosition      10.0
-      muOrientation    5.0
+        muPosition      10.0
+        muOrientation    5.0
     }
 }
 
 bodyRelative
 {
-  activate                   true
-  bodyLinkName               "body_link5"
-  rollTolerance              0.1
-  pitchTolerance             0.1
-  muRoll                     20.0
-  muPitch                    20.0
-  muPositionX                0.0
-  muPositionY                0.0
+    activate                   true
+    xLowerBound                0.00
+    xUpperBound                0.25
+    muPosition                 5.0
+    muOrientation              5.0
 }
 
 selfCollision
 {
-  ; activate self-collision constraint
-  activate  false
+    activate                        true
+    mu                              1e-3
+    delta                           1e-2
+    minimumDistance                 0.01
 
-  ; TODO: Replace the collision meshes of the arm with primitive shapes.
+    collisionObjectPairs
+    {
+    }
+
+    collisionLinkPairs
+    {
+        [0] "body_link5, left_link3",
+        [1] "body_link5, left_link4",
+        [2] "body_link5, left_link5",
+        [3] "body_link5, left_link7",
+        [4] "body_link5, right_link3",
+        [5] "body_link5, right_link4",
+        [6] "body_link5, right_link5",
+        [7] "body_link5, right_link7",
+        [8] "body_link4, left_link3",
+        [9] "body_link4, left_link4",
+        [10] "body_link4, right_link3",
+        [11] "body_link4, right_link4",
+    }
 }
 
-; Only applied for arm joints: limits parsed from URDF
 jointPositionLimits
 {
-  ; activate constraint
-  activate  true
-
-  ; relaxed log barrier mu
-  mu      0.001
-
-  ; relaxed log barrier delta
-  delta   1e-3
+    activate  true
+    mu      0.001
+    delta   1e-3
 }
 
 jointVelocityLimits
 {
-  ; relaxed log barrier mu
-  mu      0.01
+    mu      0.01
+    delta   1e-3
 
-  ; relaxed log barrier delta
-  delta   1e-3
-
-  lowerBound
-  {
-    ; velocity limits for the different types of arm base DOFs
-    base
+    lowerBound
     {
-      defaultManipulator
-      {
-      }
-
-      floatingArmManipulator
-      {
-      }
-
-      fullyActuatedFloatingArmManipulator
-      {
-        (0,0)  -0.5  ; linear velocity x
-        (1,0)  -0.1  ; linear velocity y
-        (2,0)  -0.1  ; linear velocity z
-        (3,0)  -0.3  ; euler angle velocity z
-        (4,0)  -0.3  ; euler angle velocity y
-        (5,0)  -0.3  ; euler angle velocity x
-      }
-
-      wheelBasedMobileManipulator
-      {
-        (0,0)  -2.0 ; forward velocity
-        (1,0)  -2.0 ; turning velocity
-      }
+        arm
+        {
+            (0,0)  -1.0
+            (1,0)  -1.0
+            (2,0)  -1.0
+            (3,0)  -1.0
+            (4,0)  -1.0
+            (5,0)  -1.5
+            (6,0)  -1.5
+            (7,0)  -1.5
+            (8,0)  -1.5
+            (9,0)  -1.5
+            (10,0) -1.5
+            (11,0) -1.5
+            (12,0) -1.5
+            (13,0) -1.5
+            (14,0) -1.5
+            (15,0) -1.5
+            (16,0) -1.5
+            (17,0) -1.5
+            (18,0) -1.5
+        }
     }
 
-    ; velocity limits for the arm DOFs
-    arm
+    upperBound
     {
-        (0,0)  -1.0         ; leg_joint1 [rad/s]
-        (1,0)  -1.0         ; leg_joint2 [rad/s]
-        (2,0)  -1.0         ; leg_joint3 [rad/s]
-        (3,0)  -1.0         ; leg_joint4 [rad/s]
-        (4,0)  -1.0         ; leg_joint5 [rad/s]
-        (5,0)  -1.5         ; left_arm_joint1 [rad/s]
-        (6,0)  -1.5         ; left_arm_joint2 [rad/s]
-        (7,0)  -1.5         ; left_arm_joint3 [rad/s]
-        (8,0)  -1.5         ; left_arm_joint4 [rad/s]
-        (9,0)  -1.5         ; left_arm_joint5 [rad/s]
-        (10,0)  -1.5        ; left_arm_joint6 [rad/s]
-        (11,0)  -1.5        ; left_arm_joint7 [rad/s]
-        (12,0)  -1.5        ; right_arm_joint1 [rad/s]
-        (13,0)  -1.5        ; right_arm_joint2 [rad/s]
-        (14,0)  -1.5        ; right_arm_joint3 [rad/s]
-        (15,0)  -1.5        ; right_arm_joint4 [rad/s]
-        (16,0)  -1.5        ; right_arm_joint5 [rad/s]
-        (17,0)  -1.5        ; right_arm_joint6 [rad/s]
-        (18,0)  -1.5        ; right_arm_joint7 [rad/s]
+        arm
+        {
+            (0,0)  1.0
+            (1,0)  1.0
+            (2,0)  1.0
+            (3,0)  1.0
+            (4,0)  1.0
+            (5,0)  1.5
+            (6,0)  1.5
+            (7,0)  1.5
+            (8,0)  1.5
+            (9,0)  1.5
+            (10,0) 1.5
+            (11,0) 1.5
+            (12,0) 1.5
+            (13,0) 1.5
+            (14,0) 1.5
+            (15,0) 1.5
+            (16,0) 1.5
+            (17,0) 1.5
+            (18,0) 1.5
+        }
     }
-  }
+}
 
-  upperBound
-  {
-    ; velocity limits for the different types of arm base DOFs
-    base
+homeJointReference
+{
+    activate                        true
+    activateDefault                 true
+    mu                              1e-3
+    excludeJointIndices
     {
-      defaultManipulator
-      {
-      }
-
-      floatingArmManipulator
-      {
-      }
-
-      fullyActuatedFloatingArmManipulator
-      {
-        (0,0)  0.1  ; linear velocity x
-        (1,0)  0.1  ; linear velocity y
-        (2,0)  0.1  ; linear velocity z
-        (3,0)  0.3  ; euler angle velocity z
-        (4,0)  0.3  ; euler angle velocity y
-        (5,0)  0.3  ; euler angle velocity x
-      }
-
-      wheelBasedMobileManipulator
-      {
-        (0,0)  2.0 ; forward velocity
-        (1,0)  2.0 ; turning velocity
-      }
     }
+}
 
-    ; velocity limits for the arm DOFs
-    arm
+joint67Coupling
+{
+    activate                        true
+    j6LimitDeg                      58.0
+    j7LimitDeg                      78.0
+    diagonalLimitDeg                110.5
+    slope                           1.025
+    smoothTauDeg                    2.0
+    safetyMarginDeg                 1.0
+    penaltyWeight                   200.0
+    penaltyActivationDeg            3.0
+
+    left
     {
-        (0,0)  1.0          ; leg_joint1 [rad/s]
-        (1,0)  1.0          ; leg_joint2 [rad/s]
-        (2,0)  1.0          ; leg_joint3 [rad/s]
-        (3,0)  1.0          ; leg_joint4 [rad/s]
-        (4,0)  1.0          ; leg_joint5 [rad/s]
-        (5,0)  1.5          ; left_arm_joint1 [rad/s]
-        (6,0)  1.5          ; left_arm_joint2 [rad/s]
-        (7,0)  1.5          ; left_arm_joint3 [rad/s]
-        (8,0)  1.5          ; left_arm_joint4 [rad/s]
-        (9,0)  1.5          ; left_arm_joint5 [rad/s]
-        (10,0)  1.5         ; left_arm_joint6 [rad/s]
-        (11,0)  1.5         ; left_arm_joint7 [rad/s]
-        (12,0)  1.5         ; right_arm_joint1 [rad/s]
-        (13,0)  1.5         ; right_arm_joint2 [rad/s]
-        (14,0)  1.5         ; right_arm_joint3 [rad/s]
-        (15,0)  1.5         ; right_arm_joint4 [rad/s]
-        (16,0)  1.5         ; right_arm_joint5 [rad/s]
-        (17,0)  1.5         ; right_arm_joint6 [rad/s]
-        (18,0)  1.5         ; right_arm_joint7 [rad/s]
+        j6Index 10
+        j7Index 11
     }
-  }
+    right
+    {
+        j6Index 17
+        j7Index 18
+    }
 }

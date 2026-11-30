@@ -2,11 +2,12 @@
 <robot name="Agibot G2" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
 	<xacro:arg name="type" default="chassis"/>
+	<xacro:arg name="collider" default="simple"/>
 	<xacro:arg name="chassis_joints_movable" default="true"/>
 
 	<xacro:if value="${'$(arg type)' == 'chassis'}">
 		<xacro:include filename="$(find agibot_g2_description)/xacro/components/chassis.xacro"/>
-		<xacro:chassis joints_movable="$(arg chassis_joints_movable)"/>
+		<xacro:chassis joints_movable="$(arg chassis_joints_movable)" collider="$(arg collider)"/>
 	</xacro:if>
 
 	<xacro:if value="${'$(arg type)' == 'body'}">
