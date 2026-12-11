@@ -285,6 +285,8 @@ homeJointReference
     mu                              1e-3
     excludeJointIndices
     {
+        [0] 0                       ; body_joint1
+        [1] 1                       ; body_joint2
     }
 }
 

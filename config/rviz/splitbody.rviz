@@ -169,10 +169,6 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        head_top_camera:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
         left_base_link:
           Alpha: 1
           Show Axes: false

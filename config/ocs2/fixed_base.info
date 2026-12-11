@@ -187,7 +187,7 @@ inputCost
             (17,17) 0.1
             (18,18) 0.1
             (19,19) 0.1     ; head_joint1 yaw
-            (20,20) 0.1     ; head_joint2 roll (held at 0 by muRollHold)
+            (20,20) 0.1     ; head_joint2 roll (excluded from HEAD_GAZE via excludeHeadJointIndices)
             (21,21) 0.1     ; head_joint3 pitch
         }
     }
@@ -268,9 +268,12 @@ headMidpointGaze
 {
     activate                    true
     cameraFrame                 "head_camera"
-    ; G2 neck: yaw(Z) / roll(X) / pitch(Y). Look-at uses yaw+pitch; muRollHold soft-pins q_roll
-    ; and hard-locks u_roll=0 during HEAD_GAZE (headDefaultLock).
-    headRollLocalIndex          1
+    ; G2 neck: yaw(Z) / roll(X) / pitch(Y). Exclude roll (local index 1) from HEAD_GAZE
+    ; look-at Jacobian and lock u_roll=0 during HEAD_GAZE.
+    excludeHeadJointIndices
+    {
+        [0] 1
+    }
     fx                          923.0
     fy                          925.0
     cx                          640.0
@@ -283,7 +286,6 @@ headMidpointGaze
     muAlignmentVertical         1.0
     muFront                     1.0
     muUpright                   0.0
-    muRollHold                  5.0
     minDepth                    0.3
 }
 
@@ -294,6 +296,8 @@ homeJointReference
     mu                              1e-3
     excludeJointIndices
     {
+        [0] 0                       ; body_joint1
+        [1] 1                       ; body_joint2
     }
 }
 
