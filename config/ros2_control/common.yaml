@@ -3,7 +3,7 @@
 
 controller_manager:
   ros__parameters:
-    update_rate: 100  # Hz
+    update_rate: 500  # Hz
 
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
@@ -22,8 +22,8 @@ controller_manager:
 
 ocs2_arm_controller:
   ros__parameters:
-    update_rate: 100
-    mpc_frequency: 50
+    update_rate: 500
+    mpc_frequency: 100
     info_file_name: task
     joints:
       - left_joint1
@@ -65,8 +65,8 @@ ocs2_arm_controller:
 
 ocs2_wbc_controller:
   ros__parameters:
-    update_rate: 100
-    mpc_frequency: 50
+    update_rate: 500
+    mpc_frequency: 100
     info_file_name: fixed_base
     # Pinocchio / fixed_base.info：[body1~5 | left1~7 | right1~7 | head1~3]
     joints:
@@ -99,6 +99,8 @@ ocs2_wbc_controller:
     robot_name: agibot_g2
     home_duration: 5.0
     movej_interpolation_type: doubles
+    movej_max_velocity: 1.2
+    movej_trajectory_blend_ratio: 0.1
     cartesian_defaults:
       frame_id: arm_base
       ik_type: AUTO

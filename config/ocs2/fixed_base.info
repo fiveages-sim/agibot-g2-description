@@ -45,7 +45,7 @@ model_information
 model_settings
 {
     usePreComputation               true
-    recompileLibraries              true
+    recompileLibraries              false
 }
 
 initialState
@@ -142,14 +142,14 @@ mpc
     coldStart                       false
     debugPrint                      false
     mpcDesiredFrequency             100
-    mrtDesiredFrequency             400
+    mrtDesiredFrequency             500
 }
 
 bodyTrackingEE
 {
     activate  true
-    muPosition 5.0
-    muOrientation 1.0
+    muPosition 10.0
+    muOrientation 5.0
 }
 
 headTrackingEE
@@ -165,27 +165,27 @@ inputCost
     {
         arm
         {
-            scaling 1e-2
+            scaling 5e-2
 
-            (0,0)   2.0
-            (1,1)   2.0
-            (2,2)   2.0
-            (3,3)   2.0
+            (0,0)   5.0
+            (1,1)   5.0
+            (2,2)   3.0
+            (3,3)   3.0
             (4,4)   2.0
-            (5,5)   1.5
-            (6,6)   1.5
-            (7,7)   1.5
-            (8,8)   1.5
-            (9,9)   1.1
-            (10,10) 1.1
-            (11,11) 1.1
-            (12,12) 1.5
-            (13,13) 1.5
-            (14,14) 1.5
-            (15,15) 1.5
-            (16,16) 1.1
-            (17,17) 1.1
-            (18,18) 1.1
+            (5,5)   0.5
+            (6,6)   0.5
+            (7,7)   0.5
+            (8,8)   0.5
+            (9,9)   0.1
+            (10,10) 0.1
+            (11,11) 0.1
+            (12,12) 0.5
+            (13,13) 0.5
+            (14,14) 0.5
+            (15,15) 0.5
+            (16,16) 0.1
+            (17,17) 0.1
+            (18,18) 0.1
             (19,19) 0.1     ; head_joint1 yaw
             (20,20) 0.1     ; head_joint2 roll (held at 0 by muRollHold)
             (21,21) 0.1     ; head_joint3 pitch
@@ -198,13 +198,13 @@ endEffector
     dualArmMode      true
     leftArm
     {
-        muPosition      10.0
-        muOrientation    5.0
+        muPosition      100.0
+        muOrientation    50.0
     }
     rightArm
     {
-        muPosition      10.0
-        muOrientation    5.0
+        muPosition      100.0
+        muOrientation    50.0
     }
 }
 
@@ -213,13 +213,13 @@ finalEndEffector
     dualArmMode      true
     leftArm
     {
-        muPosition      20.0
-        muOrientation   10.0
+        muPosition      200.0
+        muOrientation   100.0
     }
     rightArm
     {
-        muPosition      20.0
-        muOrientation   10.0
+        muPosition      200.0
+        muOrientation   100.0
     }
 }
 
@@ -235,8 +235,8 @@ bodyRelative
 bimanualCoupling
 {
     activate                        true
-    muPosition                      50.0
-    muOrientation                   25.0
+    muPosition                      100.0
+    muOrientation                   12.5
 }
 
 ; [body(5) | left(7) | right(7) | head(3)] → head starts at 19
@@ -320,25 +320,25 @@ jointVelocityLimits
     {
         arm
         {
-            (0,0)  -1.0
-            (1,0)  -1.0
-            (2,0)  -1.0
-            (3,0)  -1.0
-            (4,0)  -1.0
+            (0,0)  -0.5
+            (1,0)  -0.5
+            (2,0)  -0.5
+            (3,0)  -0.5
+            (4,0)  -0.5
             (5,0)  -1.57
             (6,0)  -1.57
             (7,0)  -1.57
             (8,0)  -1.57
-            (9,0)  -2.57
-            (10,0) -2.57
-            (11,0) -2.57
+            (9,0)  -1.57
+            (10,0) -1.57
+            (11,0) -1.57
             (12,0) -1.57
             (13,0) -1.57
             (14,0) -1.57
             (15,0) -1.57
-            (16,0) -2.57
-            (17,0) -2.57
-            (18,0) -2.57
+            (16,0) -1.57
+            (17,0) -1.57
+            (18,0) -1.57
             (19,0) -1.5
             (20,0) -1.5
             (21,0) -1.5
@@ -349,25 +349,25 @@ jointVelocityLimits
     {
         arm
         {
-            (0,0)  1.0
-            (1,0)  1.0
-            (2,0)  1.0
-            (3,0)  1.0
-            (4,0)  1.0
+            (0,0)  0.5
+            (1,0)  0.5
+            (2,0)  0.5
+            (3,0)  0.5
+            (4,0)  0.5
             (5,0)  1.57
             (6,0)  1.57
             (7,0)  1.57
             (8,0)  1.57
-            (9,0)  2.57
-            (10,0) 2.57
-            (11,0) 2.57
+            (9,0)  1.57
+            (10,0) 1.57
+            (11,0) 1.57
             (12,0) 1.57
             (13,0) 1.57
             (14,0) 1.57
             (15,0) 1.57
-            (16,0) 2.57
-            (17,0) 2.57
-            (18,0) 2.57
+            (16,0) 1.57
+            (17,0) 1.57
+            (18,0) 1.57
             (19,0) 1.5
             (20,0) 1.5
             (21,0) 1.5
