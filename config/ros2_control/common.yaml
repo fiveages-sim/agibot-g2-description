@@ -1,5 +1,5 @@
 # Shared ros2_control config: full-body (ocs2_wbc) + split-body (ocs2_arm + body/head).
-# Gripper/hand controllers come from EEF compose or type yamls (empty type has no tool joints).
+# Gripper/hand controllers are composed per side via robot_common_launch EEF templates (empty type has no tool joints).
 
 controller_manager:
   ros__parameters:
@@ -67,8 +67,15 @@ ocs2_wbc_controller:
   ros__parameters:
     update_rate: 500
     mpc_frequency: 100
-    info_file_name: fixed_base
-    # Pinocchio / fixed_base.info：[body1~5 | left1~7 | right1~7 | head1~3]
+    # 全向移动底盘（vx, vy, omega + 22 关节）；固定基座可改用 fixed_base
+    info_file_name: mobile_base
+    mobile_base_tf_timeout_sec: 5.0
+    base_state_source: integrated
+    base_state_odom_stall_gate: true
+    arm_base_comp_enabled: true
+    arm_base_vel_ff_sec: 0.08
+    base_cmd_hysteresis_enabled: true
+    # Pinocchio：[base(3) | body1~5 | left1~7 | right1~7 | head1~3]
     joints:
       - body_joint1
       - body_joint2
@@ -162,3 +169,15 @@ head_joint_controller:
     home_1: [0.0, 0.0, 0.0]
     home_2: [0.0, -0.1, 0.0]
     home_3: [0.0, 0.1, 0.0]
+
+left_gripper_controller:
+  ros__parameters:
+    update_rate: 50
+    joint: left_gripper_joint
+    use_effort_interface: false
+
+right_gripper_controller:
+  ros__parameters:
+    update_rate: 50
+    joint: right_gripper_joint
+    use_effort_interface: false

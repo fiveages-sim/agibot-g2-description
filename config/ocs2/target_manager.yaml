@@ -3,7 +3,7 @@
     linear_scale: 0.1
     angular_scale: 0.25
     marker_fixed_frame: base_footprint
-    enable_vr: false
+    enable_vr: true
     vr_follow_frame: base_footprint
     enable_wbc_head_tracking_marker: false
     head_link_name: "head_link3"

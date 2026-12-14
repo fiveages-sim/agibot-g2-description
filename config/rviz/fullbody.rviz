@@ -749,6 +749,20 @@ Visualization Manager:
         Reliability Policy: Reliable
         Value: /right_current_target
       Value: true
+    - Class: arms_rviz_control_plugin/TargetErrorDisplay
+      Enabled: true
+      ErrorOrientationGreenDeg: 1
+      ErrorOrientationRedDeg: 5
+      ErrorPositionGreenMm: 5
+      ErrorPositionRedMm: 20
+      Name: TargetErrorDisplay
+      Scale: 0.7
+      Value: true
+    - Class: arms_rviz_control_plugin/TeleopModeDisplay
+      Enabled: true
+      Name: TeleopModeDisplay
+      Scale: 1
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 255; 255; 255
