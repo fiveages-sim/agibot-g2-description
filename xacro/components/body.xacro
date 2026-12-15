@@ -340,4 +340,69 @@
 		<child link="head_camera"/>
 	</joint>
 
+	<!-- head3.glb part head_link3.006 mouth lens cover (fwd normal 16.543 deg down);
+	     AstraS56.glb origin aligns with the left eye (+30 mm robot +Y), seated 7.82 mm
+	     behind the outer cover at the lens centers (matching WCE3) with 5.31 mm min clearance. -->
+	<link name="head_camera_fl">
+		<visual>
+			<geometry>
+				<mesh filename="file://$(find sensor_models)/meshes/sensing/AstraS56.glb"/>
+			</geometry>
+		</visual>
+	</link>
+	<joint name="head_camera_fl_joint" type="fixed">
+		<origin xyz="0.08655 0.03000 -0.04065" rpy="-1.85953 0 ${-PI/2}"/>
+		<parent link="head_link3"/>
+		<child link="head_camera_fl"/>
+	</joint>
+
+	<!-- AstraS56.glb right eye: +60 mm along camera +X (optical right, -30 mm robot Y). -->
+	<link name="head_camera_fr"/>
+	<joint name="head_camera_fr_joint" type="fixed">
+		<origin xyz="0.06 0 0"/>
+		<parent link="head_camera_fl"/>
+		<child link="head_camera_fr"/>
+	</joint>
+
+	<!-- head3.glb parts head_link3.002/.003 (left), head_link3/.001 (right), head_link3.013/.014 (rear);
+	     M3A.glb lens apex (+1.24 mm along +Z) aligned to each lens dome apex, ROS optical level-horizon frames. -->
+	<link name="head_camera_l">
+		<visual>
+			<geometry>
+				<mesh filename="file://$(find sensor_models)/meshes/sensing/M3A.glb"/>
+			</geometry>
+		</visual>
+	</link>
+	<joint name="head_camera_l_joint" type="fixed">
+		<origin xyz="0.04715 0.07982 0.00125" rpy="-1.73274 0 -0.20530"/>
+		<parent link="head_link3"/>
+		<child link="head_camera_l"/>
+	</joint>
+
+	<link name="head_camera_r">
+		<visual>
+			<geometry>
+				<mesh filename="file://$(find sensor_models)/meshes/sensing/M3A.glb"/>
+			</geometry>
+		</visual>
+	</link>
+	<joint name="head_camera_r_joint" type="fixed">
+		<origin xyz="0.04715 -0.07982 0.00125" rpy="-1.73274 0 -2.93629"/>
+		<parent link="head_link3"/>
+		<child link="head_camera_r"/>
+	</joint>
+
+	<link name="head_camera_back">
+		<visual>
+			<geometry>
+				<mesh filename="file://$(find sensor_models)/meshes/sensing/M3A.glb"/>
+			</geometry>
+		</visual>
+	</link>
+	<joint name="head_camera_back_joint" type="fixed">
+		<origin xyz="-0.08401 0 0.07529" rpy="-1.73660 0 ${PI/2}"/>
+		<parent link="head_link3"/>
+		<child link="head_camera_back"/>
+	</joint>
+
 </robot>
