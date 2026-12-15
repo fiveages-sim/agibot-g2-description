@@ -62,7 +62,7 @@ ros2 launch ocs2_arm_controller full_body.launch.py robot:=agibot_g2 type:=rg75
 
 ```bash
 source ~/ros2_ws/install/setup.bash
-ros2 launch ocs2_arm_controller full_body.launch.py robot:=agibot_g2 type:=rg75 hardware:=isaac
+ros2 launch ocs2_arm_controller full_body.launch.py robot:=agibot_g2 type:=ag2f90 hardware:=isaac
 ```
 
 * Official OCS2 mobile manipulator

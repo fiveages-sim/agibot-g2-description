@@ -4,6 +4,13 @@
 	<xacro:property name="PI" value="3.1415926535897931"/>
 	<xacro:property name="collider" value="$(arg collider)"/>
 
+	<link name="body_base"/>
+	<joint name="body_fixed_joint" type="fixed">
+		<origin xyz="0.102 0 0.144"/>
+		<parent link="base_link"/>
+		<child link="body_base"/>
+	</joint>
+
 	<link name="body_link1">
 		<inertial>
 			<origin xyz="-0.00489400639408126 0.000193106698721912 0.175561673292876"/>

@@ -264,6 +264,46 @@ headCoupling
     }
 }
 
+customJointLock
+{
+    activate                        true
+    ; Full input indices (fixed base): body_joint1=0, body_joint2=1
+    lockedJointIndices
+    {
+        [0] 0                       ; body_joint1
+        [1] 1                       ; body_joint2
+    }
+
+    ; Arm-segment state indices (no base offset): body_joint1~3=0..2, body_joint5(yaw)=4
+    waistPhiPositiveBias
+    {
+        activate                    true
+        waistType                   "three_joint"
+        waistJointIndices
+        {
+            [0] 0                   ; body_joint1
+            [1] 1                   ; body_joint2
+            [2] 2                   ; body_joint3
+        }
+        rotationDirection
+        {
+            (0,0)   1.0
+            (1,0)   1.0
+            (2,0)   1.0
+        }
+        angleOffset
+        {
+            (0,0)   0.0
+            (1,0)   0.0
+            (2,0)   0.0
+        }
+        yawJointIndex               4       ; body_joint5 (+Z)
+        yawOffset                   0.0
+        lowerBoundRad               0.0
+        mu                          5.0
+    }
+}
+
 headMidpointGaze
 {
     activate                    true
